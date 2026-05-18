@@ -1,24 +1,19 @@
--- ============================================================
---  Job Portal v2 — Feature Update Migration
---  Run AFTER the original database.sql
--- ============================================================
-
 USE job_portal;
 
--- ── Blind review mode on jobs (Employer Workflow) ─────────────
+-- ── Blind review mode on jobs
 ALTER TABLE jobs
     ADD COLUMN blind_review   TINYINT(1) NOT NULL DEFAULT 0,
     ADD COLUMN view_count     INT        NOT NULL DEFAULT 0;
 
--- ── Verified badge on employer profiles ──────────────────────
+-- ── Verified badge on employer profiles
 ALTER TABLE employer_profiles
     ADD COLUMN verified TINYINT(1) NOT NULL DEFAULT 0;
 
--- ── Default cover letter on seeker profile (Quick Apply) ─────
+-- ── Default cover letter on seeker profile
 ALTER TABLE seeker_profiles
     ADD COLUMN default_cover_letter TEXT DEFAULT NULL;
 
--- ── Interview scheduling ──────────────────────────────────────
+-- ── Interview scheduling 
 CREATE TABLE IF NOT EXISTS interviews (
     id             INT AUTO_INCREMENT PRIMARY KEY,
     application_id INT      NOT NULL UNIQUE,
@@ -34,7 +29,7 @@ ALTER TABLE applications
     ENUM('Submitted','Reviewed','Shortlisted','Interviewed','Rejected')
     NOT NULL DEFAULT 'Submitted';
 
--- ── Employer ratings by seekers ───────────────────────────────
+-- ── Employer ratings by seekers
 CREATE TABLE IF NOT EXISTS employer_ratings (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     employer_id INT            NOT NULL,
@@ -47,7 +42,7 @@ CREATE TABLE IF NOT EXISTS employer_ratings (
     FOREIGN KEY (seeker_id)   REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ── Saved searches (Job Alert) ────────────────────────────────
+-- ── Saved searches (Job Alert)
 CREATE TABLE IF NOT EXISTS saved_searches (
     id           INT AUTO_INCREMENT PRIMARY KEY,
     user_id      INT          NOT NULL,

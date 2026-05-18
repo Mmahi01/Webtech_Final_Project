@@ -1,0 +1,11 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /job_portal_v2/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+<FilesMatch "\.php$">
+    <If "%{REQUEST_URI} =~ m|/public/uploads/|">
+        Require all denied
+    </If>
+</FilesMatch>
